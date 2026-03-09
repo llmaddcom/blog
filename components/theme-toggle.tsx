@@ -5,9 +5,8 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
-import { siteContent } from "@/lib/site-content";
 
-export function ThemeToggle() {
+export function ThemeToggle({ ariaLabel }: { ariaLabel: string }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -17,7 +16,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="outline" size="icon" aria-label={siteContent.ui.themeToggleAria}>
+      <Button variant="outline" size="icon" aria-label={ariaLabel}>
         <Sun className="h-4 w-4" />
       </Button>
     );
@@ -26,12 +25,7 @@ export function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={siteContent.ui.themeToggleAria}
-    >
+    <Button variant="outline" size="icon" onClick={() => setTheme(isDark ? "light" : "dark")} aria-label={ariaLabel}>
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </Button>
   );

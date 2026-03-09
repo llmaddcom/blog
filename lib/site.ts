@@ -1,5 +1,3 @@
-﻿import { siteContent } from "@/lib/site-content";
-
 export const siteRuntimeConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.vercel.app",
   giscus: {
@@ -20,5 +18,3 @@ export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   return `${siteRuntimeConfig.siteUrl.replace(/\/$/, "")}${normalizedPath}`;
 }
-
-export { siteContent };

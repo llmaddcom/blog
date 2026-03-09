@@ -6,13 +6,16 @@
 - 工作中遇到的问题和难点
 - 一些个人想法
 
-## 1. 修改站点基础信息（一个 JSON 管理）
+## 1. 站点配置与 i18n
 
-所有基础介绍、导航、文案、社交链接都集中在：
+项目已升级为原生 i18n（不再依赖 Google 翻译脚本），通过语言按钮在中文/英文之间切换。
 
-- `config/site-content.json`
+文案配置文件：
 
-你现在可以直接改这个文件里的：
+- `config/site-content.zh.json`
+- `config/site-content.en.json`
+
+你可以在这两个文件里修改：
 
 - 站点标题、描述、导航
 - 首页文案
@@ -33,7 +36,7 @@
 
 ### 第二步：把本地项目推到这个仓库
 
-在 `/diary-blog` 执行：
+在 `D:\AI\diary-blog` 执行：
 
 ```bash
 git init
@@ -152,9 +155,11 @@ npm run dev
 
 ## 8. 关键目录
 
-- `config/site-content.json`：全站文案和个人信息
+- `config/site-content.zh.json`：中文文案
+- `config/site-content.en.json`：英文文案
 - `posts/`：Markdown 文章
 - `app/`：页面路由
 - `lib/posts.ts`：文章解析、搜索数据、标签聚合
+- `lib/site-content.ts`：i18n 字典与语言选择
 - `lib/site.ts`：域名和 Giscus 运行时配置
 - `.env.local`：本地环境变量（不提交）

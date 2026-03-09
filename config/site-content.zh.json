@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "朱海的随机日记",
-    "description": "朱海，上海 AI 算法工程师，就职于听微（上海）科技有限公司。这里记录随机日记、工作中的问题与难点，以及一些个人想法。",
-    "defaultTitleSuffix": "朱海｜随机日记",
+    "name": "ZhuHai.fun",
+    "description": "朱海，上海 AI 算法工程师，就职于听微（上海）科技有限公司。这里记录随机日记、工作中遇到的问题与难点，以及一些个人想法。",
+    "defaultTitleSuffix": "随机日记",
     "locale": "zh_CN",
     "language": "zh-CN",
     "author": "朱海",
@@ -17,7 +17,7 @@
   "home": {
     "metaTitle": "首页",
     "metaDescription": "朱海的随机日记：记录工作中遇到的问题、难点和个人想法。",
-    "heroTitle": "朱海的随机日记",
+    "heroTitle": "ZhuHai.fun",
     "heroDescription": "我在上海从事 AI 算法工程工作，这里主要整理随机日记、工作中遇到的问题与难点，以及一些自己的想法。"
   },
   "search": {
@@ -53,21 +53,25 @@
       "company": "听微（上海）科技有限公司",
       "location": "上海"
     },
+    "avatar": "/images/my.png",
     "summary": "我是朱海，目前在上海从事 AI 算法工程相关工作，就职于听微（上海）科技有限公司。",
     "focus": "这个博客主要记录随机日记，整理工作中遇到的问题和难点，也会写一些自己的想法。",
     "socialTitle": "社交链接",
     "socialLinks": [
       {
         "label": "X",
-        "url": "https://x.com/LLMADDAI"
+        "url": "https://x.com/LLMADDAI",
+        "icon": "x"
       },
       {
         "label": "Reddit 社区",
-        "url": "https://www.reddit.com/r/CreateRole/"
+        "url": "https://www.reddit.com/r/CreateRole/",
+        "icon": "reddit"
       },
       {
         "label": "GitHub",
-        "url": "https://github.com/llmaddcom"
+        "url": "https://github.com/llmaddcom",
+        "icon": "github"
       }
     ]
   },
@@ -81,7 +85,10 @@
   },
   "ui": {
     "themeToggleAria": "切换主题",
-    "giscusHint": "请先在环境变量中配置 Giscus 参数，配置后即可 GitHub 登录留言。"
+    "languageToggleAria": "切换语言",
+    "giscusHint": "请先在环境变量中配置 Giscus 参数，配置后即可 GitHub 登录留言。",
+    "languageZh": "中文",
+    "languageEn": "EN"
   },
   "seo": {
     "ogImage": "/images/og-cover.svg"

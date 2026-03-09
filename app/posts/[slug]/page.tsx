@@ -7,7 +7,7 @@ import { MarkdownContent } from "@/components/markdown-content";
 import { Badge } from "@/components/ui/badge";
 import { getAllPostsMeta, getPostBySlug } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
-import { siteContent } from "@/lib/site-content";
+import { getRequestLocale, getRequestSiteContent } from "@/lib/site-content-server";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const [post, siteContent] = await Promise.all([getPostBySlug(slug), getRequestSiteContent()]);
 
   if (!post) {
     return {
@@ -51,7 +51,11 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const [post, siteContent, locale] = await Promise.all([
+    getPostBySlug(slug),
+    getRequestSiteContent(),
+    getRequestLocale()
+  ]);
 
   if (!post) {
     notFound();
@@ -95,7 +99,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
       <section className="rounded-xl border bg-card p-5">
         <h2 className="mb-4 text-xl font-semibold">{siteContent.post.commentsTitle}</h2>
-        <GiscusComments />
+        <GiscusComments hint={siteContent.ui.giscusHint} lang={locale === "en" ? "en" : "zh-CN"} />
       </section>
     </article>
   );

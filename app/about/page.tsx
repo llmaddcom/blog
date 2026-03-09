@@ -1,20 +1,40 @@
+﻿import Image from "next/image";
 import type { Metadata } from "next";
 
+import { SocialLinks } from "@/components/social-links";
 import { Badge } from "@/components/ui/badge";
-import { siteContent } from "@/lib/site-content";
+import { getRequestSiteContent } from "@/lib/site-content-server";
 
-export const metadata: Metadata = {
-  title: siteContent.about.metaTitle,
-  description: siteContent.about.metaDescription
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteContent = await getRequestSiteContent();
 
-export default function AboutPage() {
+  return {
+    title: siteContent.about.metaTitle,
+    description: siteContent.about.metaDescription
+  };
+}
+
+export default async function AboutPage() {
+  const siteContent = await getRequestSiteContent();
+
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{siteContent.about.title}</h1>
+      <div className="flex items-center gap-4">
+        <Image
+          src={siteContent.about.avatar}
+          alt={siteContent.about.profile.name}
+          width={88}
+          height={88}
+          className="h-[88px] w-[88px] rounded-full border object-cover"
+          priority
+        />
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">{siteContent.about.title}</h1>
+          <p className="text-sm text-muted-foreground">{siteContent.about.profile.name}</p>
+        </div>
+      </div>
 
       <div className="flex flex-wrap gap-2">
-        <Badge variant="secondary">{siteContent.about.profile.name}</Badge>
         <Badge variant="secondary">{siteContent.about.profile.role}</Badge>
         <Badge variant="secondary">{siteContent.about.profile.company}</Badge>
         <Badge variant="secondary">{siteContent.about.profile.location}</Badge>
@@ -25,20 +45,7 @@ export default function AboutPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">{siteContent.about.socialTitle}</h2>
-        <ul className="space-y-2 text-sm">
-          {siteContent.about.socialLinks.map((link) => (
-            <li key={link.url}>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-primary underline-offset-4 hover:underline"
-              >
-                {link.label}: {link.url}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <SocialLinks links={siteContent.about.socialLinks} showLabel />
       </section>
     </div>
   );

@@ -4,15 +4,19 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllTags } from "@/lib/posts";
-import { siteContent } from "@/lib/site-content";
+import { getRequestSiteContent } from "@/lib/site-content-server";
 
-export const metadata: Metadata = {
-  title: siteContent.tags.metaTitle,
-  description: siteContent.tags.metaDescription
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteContent = await getRequestSiteContent();
 
-export default function TagsPage() {
-  const tags = getAllTags();
+  return {
+    title: siteContent.tags.metaTitle,
+    description: siteContent.tags.metaDescription
+  };
+}
+
+export default async function TagsPage() {
+  const [tags, siteContent] = await Promise.all([getAllTags(), getRequestSiteContent()]);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6">

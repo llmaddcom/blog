@@ -1,8 +1,10 @@
-﻿import { getAllPostsMeta } from "@/lib/posts";
+import { getAllPostsMeta } from "@/lib/posts";
 import { absoluteUrl, siteRuntimeConfig } from "@/lib/site";
-import { siteContent } from "@/lib/site-content";
+import { DEFAULT_LOCALE } from "@/lib/i18n";
+import { getSiteContent } from "@/lib/site-content";
 
 export async function GET() {
+  const siteContent = getSiteContent(DEFAULT_LOCALE);
   const posts = getAllPostsMeta();
   const items = posts
     .map(

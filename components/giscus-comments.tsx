@@ -1,12 +1,16 @@
-﻿"use client";
+"use client";
 
 import Giscus from "@giscus/react";
 import { useTheme } from "next-themes";
 
 import { siteRuntimeConfig } from "@/lib/site";
-import { siteContent } from "@/lib/site-content";
 
-export function GiscusComments() {
+type GiscusCommentsProps = {
+  hint: string;
+  lang: "zh-CN" | "en";
+};
+
+export function GiscusComments({ hint, lang }: GiscusCommentsProps) {
   const { resolvedTheme } = useTheme();
 
   if (
@@ -14,7 +18,7 @@ export function GiscusComments() {
     !siteRuntimeConfig.giscus.repoId ||
     !siteRuntimeConfig.giscus.categoryId
   ) {
-    return <p className="text-sm text-muted-foreground">{siteContent.ui.giscusHint}</p>;
+    return <p className="text-sm text-muted-foreground">{hint}</p>;
   }
 
   return (
@@ -29,7 +33,7 @@ export function GiscusComments() {
       emitMetadata={siteRuntimeConfig.giscus.emitMetadata as "0" | "1"}
       inputPosition={siteRuntimeConfig.giscus.inputPosition as "top" | "bottom"}
       theme={resolvedTheme === "dark" ? "dark" : "light"}
-      lang={siteRuntimeConfig.giscus.lang}
+      lang={lang}
       loading="lazy"
       strict="0"
     />

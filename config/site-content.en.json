@@ -1,0 +1,96 @@
+{
+  "site": {
+    "name": "ZhuHai.fun",
+    "description": "Zhu Hai is an AI algorithm engineer in Shanghai at TingWei (Shanghai) Technology Co., Ltd. This blog records random diary notes, work issues, hard problems, and personal ideas.",
+    "defaultTitleSuffix": "Random Diary",
+    "locale": "en_US",
+    "language": "en",
+    "author": "Zhu Hai",
+    "tagline": "Random Diary · Work Issues · Ideas",
+    "category": "technology"
+  },
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Tags", "href": "/tags" },
+    { "label": "About", "href": "/about" }
+  ],
+  "home": {
+    "metaTitle": "Home",
+    "metaDescription": "Zhu Hai's random diary: work issues, hard problems, and personal ideas.",
+    "heroTitle": "ZhuHai.fun",
+    "heroDescription": "I work as an AI algorithm engineer in Shanghai. This blog focuses on random diary entries, work issues, hard problems, and my own ideas."
+  },
+  "search": {
+    "allToken": "all",
+    "allLabel": "All",
+    "placeholder": "Search titles, summaries, tags, and content...",
+    "ariaLabel": "Search posts",
+    "resultsTemplate": "{count} posts"
+  },
+  "tags": {
+    "metaTitle": "Tags",
+    "metaDescription": "Browse posts by tags",
+    "title": "Tag Categories",
+    "description": "Click a tag to view matching posts.",
+    "backText": "← Back to tags",
+    "countTemplate": "{count} posts",
+    "itemCountSuffix": "posts",
+    "metaTitlePrefix": "Tag: ",
+    "metaDescriptionTemplate": "View all posts under tag {tag}"
+  },
+  "post": {
+    "notFoundTitle": "Post not found",
+    "backToHomeText": "← Back to home",
+    "commentsTitle": "Comments"
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Zhu Hai, AI algorithm engineer in Shanghai at TingWei (Shanghai) Technology Co., Ltd.",
+    "title": "About",
+    "profile": {
+      "name": "Zhu Hai",
+      "role": "AI Algorithm Engineer",
+      "company": "TingWei (Shanghai) Technology Co., Ltd.",
+      "location": "Shanghai"
+    },
+    "avatar": "/images/my.png",
+    "summary": "I'm Zhu Hai, currently working on AI algorithm engineering in Shanghai at TingWei (Shanghai) Technology Co., Ltd.",
+    "focus": "This blog records random diary notes, organizes work issues and hard problems, and shares some of my own ideas.",
+    "socialTitle": "Social Links",
+    "socialLinks": [
+      {
+        "label": "X",
+        "url": "https://x.com/LLMADDAI",
+        "icon": "x"
+      },
+      {
+        "label": "Reddit",
+        "url": "https://www.reddit.com/r/CreateRole/",
+        "icon": "reddit"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/llmaddcom",
+        "icon": "github"
+      }
+    ]
+  },
+  "footer": {
+    "builtWith": "Notes on real work issues, hard problems, and thinking"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "Page not found. The post may have moved or the link is incorrect.",
+    "backHomeText": "Back to home"
+  },
+  "ui": {
+    "themeToggleAria": "Toggle theme",
+    "languageToggleAria": "Toggle language",
+    "giscusHint": "Configure Giscus environment variables first to enable GitHub login comments.",
+    "languageZh": "中文",
+    "languageEn": "EN"
+  },
+  "seo": {
+    "ogImage": "/images/og-cover.svg"
+  }
+}

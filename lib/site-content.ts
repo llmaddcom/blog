@@ -1,8 +1,17 @@
-﻿import siteContentJson from "@/config/site-content.json";
+import siteContentEnJson from "@/config/site-content.en.json";
+import siteContentZhJson from "@/config/site-content.zh.json";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
 
-export type SiteContent = typeof siteContentJson;
+export type SiteContent = typeof siteContentZhJson;
 
-export const siteContent: SiteContent = siteContentJson;
+const contentByLocale: Record<Locale, SiteContent> = {
+  zh: siteContentZhJson,
+  en: siteContentEnJson
+};
+
+export function getSiteContent(locale: Locale = DEFAULT_LOCALE): SiteContent {
+  return contentByLocale[locale];
+}
 
 export function formatContentTemplate(
   template: string,

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Fuse from "fuse.js";
@@ -8,19 +8,24 @@ import { PostCard } from "@/components/post-card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import type { PostMeta } from "@/lib/posts";
-import { formatContentTemplate, siteContent } from "@/lib/site-content";
+import { formatContentTemplate, type SiteContent } from "@/lib/site-content";
 
 type SearchablePost = PostMeta & { searchableText: string };
 
-export function PostSearch({ posts }: { posts: SearchablePost[] }) {
+type PostSearchProps = {
+  posts: SearchablePost[];
+  searchContent: SiteContent["search"];
+};
+
+export function PostSearch({ posts, searchContent }: PostSearchProps) {
   const [query, setQuery] = useState("");
-  const [activeTag, setActiveTag] = useState<string>(siteContent.search.allToken);
+  const [activeTag, setActiveTag] = useState<string>(searchContent.allToken);
 
   const tags = useMemo(() => {
     const allTags = new Set<string>();
     posts.forEach((post) => post.tags.forEach((tag) => allTags.add(tag)));
-    return [siteContent.search.allToken, ...Array.from(allTags).sort((a, b) => a.localeCompare(b))];
-  }, [posts]);
+    return [searchContent.allToken, ...Array.from(allTags).sort((a, b) => a.localeCompare(b))];
+  }, [posts, searchContent.allToken]);
 
   const fuse = useMemo(
     () =>
@@ -36,12 +41,12 @@ export function PostSearch({ posts }: { posts: SearchablePost[] }) {
   const filteredPosts = useMemo(() => {
     const fromQuery = query.trim() ? fuse.search(query.trim()).map((result) => result.item) : posts;
 
-    if (activeTag === siteContent.search.allToken) {
+    if (activeTag === searchContent.allToken) {
       return fromQuery;
     }
 
     return fromQuery.filter((post) => post.tags.some((tag) => tag.toLowerCase() === activeTag.toLowerCase()));
-  }, [activeTag, fuse, posts, query]);
+  }, [activeTag, fuse, posts, query, searchContent.allToken]);
 
   return (
     <div className="space-y-6">
@@ -51,9 +56,9 @@ export function PostSearch({ posts }: { posts: SearchablePost[] }) {
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={siteContent.search.placeholder}
+            placeholder={searchContent.placeholder}
             className="pl-10"
-            aria-label={siteContent.search.ariaLabel}
+            aria-label={searchContent.ariaLabel}
           />
         </div>
 
@@ -63,7 +68,7 @@ export function PostSearch({ posts }: { posts: SearchablePost[] }) {
             return (
               <button key={tag} type="button" onClick={() => setActiveTag(tag)}>
                 <Badge variant={isActive ? "default" : "subtle"}>
-                  {tag === siteContent.search.allToken ? siteContent.search.allLabel : `#${tag}`}
+                  {tag === searchContent.allToken ? searchContent.allLabel : `#${tag}`}
                 </Badge>
               </button>
             );
@@ -71,7 +76,7 @@ export function PostSearch({ posts }: { posts: SearchablePost[] }) {
         </div>
 
         <p className="text-sm text-muted-foreground">
-          {formatContentTemplate(siteContent.search.resultsTemplate, { count: filteredPosts.length })}
+          {formatContentTemplate(searchContent.resultsTemplate, { count: filteredPosts.length })}
         </p>
       </div>
 

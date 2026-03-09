@@ -1,11 +1,12 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
 import { getAllTags, getPostsByTag } from "@/lib/posts";
-import { formatContentTemplate, siteContent } from "@/lib/site-content";
+import { formatContentTemplate } from "@/lib/site-content";
+import { getRequestSiteContent } from "@/lib/site-content-server";
 
 type TagPageProps = {
   params: Promise<{ tag: string }>;
@@ -18,6 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const { tag } = await params;
   const decodedTag = decodeURIComponent(tag);
+  const siteContent = await getRequestSiteContent();
 
   return {
     title: `${siteContent.tags.metaTitlePrefix}${decodedTag}`,
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
 
 export default async function TagPage({ params }: TagPageProps) {
   const { tag } = await params;
-  const posts = getPostsByTag(tag);
+  const [posts, siteContent] = await Promise.all([getPostsByTag(tag), getRequestSiteContent()]);
 
   if (posts.length === 0) {
     notFound();
