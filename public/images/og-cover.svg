@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8f5ec" />
+      <stop offset="100%" stop-color="#d5efe8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <g fill="#1f2937">
+    <text x="120" y="280" font-size="72" font-family="Arial, sans-serif" font-weight="700">纸间博客</text>
+    <text x="120" y="350" font-size="34" font-family="Arial, sans-serif">极简日记式写作 · Markdown · 标签 · 搜索 · SEO</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+﻿node_modules/
+.next/
+out/
+dist/
+coverage/
+.npm-cache/
+.env.local
+.env*.local
+.DS_Store
+Thumbs.db

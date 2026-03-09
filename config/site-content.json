@@ -1,0 +1,89 @@
+{
+  "site": {
+    "name": "朱海的随机日记",
+    "description": "朱海，上海 AI 算法工程师，就职于听微（上海）科技有限公司。这里记录随机日记、工作中的问题与难点，以及一些个人想法。",
+    "defaultTitleSuffix": "朱海｜随机日记",
+    "locale": "zh_CN",
+    "language": "zh-CN",
+    "author": "朱海",
+    "tagline": "随机日记 · 工作问题与难点 · 个人想法",
+    "category": "technology"
+  },
+  "navigation": [
+    { "label": "首页", "href": "/" },
+    { "label": "标签", "href": "/tags" },
+    { "label": "关于我", "href": "/about" }
+  ],
+  "home": {
+    "metaTitle": "首页",
+    "metaDescription": "朱海的随机日记：记录工作中遇到的问题、难点和个人想法。",
+    "heroTitle": "朱海的随机日记",
+    "heroDescription": "我在上海从事 AI 算法工程工作，这里主要整理随机日记、工作中遇到的问题与难点，以及一些自己的想法。"
+  },
+  "search": {
+    "allToken": "all",
+    "allLabel": "全部",
+    "placeholder": "搜索标题、摘要、标签、正文...",
+    "ariaLabel": "搜索文章",
+    "resultsTemplate": "共 {count} 篇文章"
+  },
+  "tags": {
+    "metaTitle": "标签",
+    "metaDescription": "按标签快速查看文章分类",
+    "title": "标签分类",
+    "description": "点击标签即可查看对应文章。",
+    "backText": "← 返回标签",
+    "countTemplate": "共 {count} 篇文章",
+    "itemCountSuffix": "篇",
+    "metaTitlePrefix": "标签: ",
+    "metaDescriptionTemplate": "查看 {tag} 标签下的所有文章"
+  },
+  "post": {
+    "notFoundTitle": "文章不存在",
+    "backToHomeText": "← 返回首页",
+    "commentsTitle": "留言区"
+  },
+  "about": {
+    "metaTitle": "关于我",
+    "metaDescription": "朱海，上海 AI 算法工程师，就职于听微（上海）科技有限公司。",
+    "title": "关于我",
+    "profile": {
+      "name": "朱海",
+      "role": "AI 算法工程师",
+      "company": "听微（上海）科技有限公司",
+      "location": "上海"
+    },
+    "summary": "我是朱海，目前在上海从事 AI 算法工程相关工作，就职于听微（上海）科技有限公司。",
+    "focus": "这个博客主要记录随机日记，整理工作中遇到的问题和难点，也会写一些自己的想法。",
+    "socialTitle": "社交链接",
+    "socialLinks": [
+      {
+        "label": "X",
+        "url": "https://x.com/LLMADDAI"
+      },
+      {
+        "label": "Reddit 社区",
+        "url": "https://www.reddit.com/r/CreateRole/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/llmaddcom"
+      }
+    ]
+  },
+  "footer": {
+    "builtWith": "记录真实工作问题、难点与思考"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "页面不存在，可能文章已移动或链接有误。",
+    "backHomeText": "返回首页"
+  },
+  "ui": {
+    "themeToggleAria": "切换主题",
+    "giscusHint": "请先在环境变量中配置 Giscus 参数，配置后即可 GitHub 登录留言。"
+  },
+  "seo": {
+    "ogImage": "/images/og-cover.svg"
+  }
+}
